@@ -1,4 +1,4 @@
-export function ButtonNormal({ styling, isSelected, text, action }: {
+export default function ButtonNormal({ styling, isSelected, text, action }: {
     styling?: "Normal" | "Caution"
     isSelected?: boolean,
     text: String,
