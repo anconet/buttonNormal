@@ -1,11 +1,12 @@
-export default function ButtonNormal({ styling, isSelected, text, action }: {
+export default function ButtonNormal({ styling, isSelected, text, action, buttonType = "button" }: {
     styling?: "Normal" | "Caution"
     isSelected?: boolean,
-    text: String,
-    action: () => void
+    text: string,
+    action: () => void,
+    buttonType?: "button" | "submit" | "reset"
 }) {
 
-    var TempClassName: string
+    let TempClassName: string
     switch (styling) {
         case "Caution":
             TempClassName = `
@@ -31,6 +32,7 @@ export default function ButtonNormal({ styling, isSelected, text, action }: {
 
     return <button
         className={TempClassName}
+        type={buttonType}
         onClick={() => action()}>{text}
     </button>
 
